@@ -1,0 +1,20 @@
+{
+  "name": "papernest-store-vercel",
+  "version": "2.0.0",
+  "private": true,
+  "description": "PaperNest stationery store - Vercel serverless deployment",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check 'api/[...path].js'"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.0.0",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "multer": "^2.0.2",
+    "pg": "^8.16.3"
+  }
+}
