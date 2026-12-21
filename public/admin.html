@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PaperNest Admin</title><link rel="stylesheet" href="/admin.css"></head>
+<body><main class="admin-wrap"><a href="/" class="back">← View store</a><h1>PaperNest <em>Admin</em></h1><p class="sub">Store management</p>
+<section id="loginPanel" class="panel"><h2>Admin sign in</h2><form id="loginForm"><input name="username" placeholder="Username" required><input name="password" type="password" placeholder="Password" required><button>Sign in</button><p id="loginMessage"></p></form></section>
+<div id="dashboard" hidden>
+<div class="topline"><h2>Orders & payments</h2><button id="logout">Log out</button></div><section id="orders" class="panel">Loading orders…</section>
+<section class="panel"><h2>UPI payment settings</h2><form id="settingsForm"><label>UPI ID<input name="upiId" placeholder="yourname@upi"></label><label>QR image (JPG, PNG or WEBP)<input type="file" name="qrImage" accept="image/png,image/jpeg,image/webp"></label><button>Save payment settings</button><p id="settingsMessage"></p></form></section>
+<section class="panel"><h2>Add a product</h2><form id="productForm"><input name="name" placeholder="Product name" required><input name="category" placeholder="Category" value="Stationery"><input name="price" type="number" min="0" placeholder="Price in rupees" required><input name="image_url" placeholder="Image URL (optional)"><textarea name="description" placeholder="Short description"></textarea><button>Add product</button><p id="productMessage"></p></form></section>
+</div></main><script src="/admin.js"></script></body></html>
