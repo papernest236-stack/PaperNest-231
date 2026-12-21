@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="PaperNest — thoughtful stationery for your everyday ideas.">
+  <title>PaperNest | Thoughtful Stationery</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/">Paper<span>Nest</span><small>STATIONERY, THOUGHTFULLY CURATED</small></a>
+  <nav><a href="#collection">Shop</a><a href="#about">Our story</a><a href="/admin.html">Admin</a></nav>
+  <button class="cart-button" id="cartOpen">Bag <span id="cartCount">0</span></button>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy"><p class="eyebrow">MAKE ROOM FOR GOOD IDEAS</p><h1>A little more<br><em>thoughtful</em> every day.</h1>
+      <p>Beautifully useful stationery for notes, plans, sketches and all the ideas in between.</p>
+      <a class="primary-link" href="#collection">Explore the collection <span>↗</span></a>
+      <p class="shipping-note">Complimentary delivery · Minimum order ₹7,999</p>
+    </div>
+    <div class="hero-art"><div class="paper paper-one"></div><div class="paper paper-two"></div><div class="notebook"><span>ideas<br>worth<br>keeping.</span><i>✳</i></div><div class="pen"></div></div>
+  </section>
+  <section class="intro" id="about"><p class="eyebrow">THE PAPER NEST WAY</p><h2>Small details.<br><em>Big possibilities.</em></h2><p>Objects for a calmer desk and a more considered day.</p></section>
+  <section class="collection" id="collection"><div class="section-heading"><div><p class="eyebrow">THE COLLECTION</p><h2>Find your next favourite.</h2></div><p>Curated essentials for every kind of thinker.</p></div><div class="product-grid" id="products"><p>Loading collection…</p></div></section>
+</main>
+<footer><a class="brand" href="/">Paper<span>Nest</span><small>MADE FOR YOUR NEXT IDEA</small></a><p>Thoughtful stationery. Everyday inspiration.</p><a href="/admin.html">Admin login</a></footer>
+<div class="drawer-backdrop" id="backdrop"></div>
+<aside class="cart-drawer" id="drawer" aria-label="Shopping bag">
+  <div class="drawer-head"><h2>Your bag</h2><button id="cartClose" class="icon-button">×</button></div>
+  <div id="cartLines"></div><div class="cart-total"><span>Subtotal</span><strong id="cartTotal">₹0</strong></div>
+  <p class="muted">Free delivery. Minimum order value ₹7,999.</p>
+  <form id="checkoutForm" class="checkout-form">
+    <h3>Delivery details</h3><input name="customerName" placeholder="Full name" required>
+    <input name="phone" placeholder="Mobile number" required><textarea name="address" placeholder="Full delivery address" required></textarea>
+    <h3>Pay by UPI</h3><div id="paymentInfo" class="payment-info">Payment QR will be added by the store administrator.</div>
+    <input name="utr" placeholder="UPI transaction ID / UTR" required>
+    <label class="file-label">Payment screenshot <input type="file" name="paymentScreenshot" accept="image/png,image/jpeg,image/webp" required></label>
+    <button class="primary-button" type="submit">Submit order</button><p class="form-message" id="checkoutMessage"></p>
+  </form>
+</aside>
+<script src="/store.js"></script>
+</body></html>
