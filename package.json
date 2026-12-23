@@ -6,7 +6,7 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "start": "node server.js",
-    "check": "node --check server.js && node --check 'api/[...path].js'"
+    "check": "node --check server.js && node --check api/index.js"
   },
   "dependencies": {
     "@vercel/blob": "^2.0.0",
