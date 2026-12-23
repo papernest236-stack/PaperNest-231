@@ -1,4 +1,4 @@
-code = r'''require("dotenv").config();
+require("dotenv").config();
 const express = require("express");
 const helmet = require("helmet");
 const multer = require("multer");
