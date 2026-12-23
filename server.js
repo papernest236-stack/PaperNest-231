@@ -533,8 +533,3 @@ if (require.main === module) {
 }
 
 module.exports = app;
-'''
-path = "/mnt/data/server.js"
-with open(path, "w", encoding="utf-8") as f:
-    f.write(code)
-print(path, len(code.splitlines()), "lines")
