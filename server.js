@@ -235,7 +235,36 @@ app.post("/api/admin/settings", adminOnly, upload.single("qrImage"), asyncRoute(
   }
   res.json({ message: "Payment settings saved." });
 }));
-app.post("/api/admin/products", adminOnly, asyncRoute(async (req, res) => {
+app.post("/api/admin/products", adminOnly, upload.single("productImage"), asyncRoute(async (req, res) => {
+  await ensureDb();
+
+  const { name, description = "", price, category = "Stationery", image_url = "" } = req.body || {};
+  const productName = String(name || "").trim();
+  const amount = Number(price);
+
+  if (!productName || !Number.isSafeInteger(amount) || amount < 0) {
+    return res.status(400).json({ error: "Enter a product name and valid whole-number price." });
+  }
+
+  let imageUrl = String(image_url).trim();
+
+  if (req.file) {
+    imageUrl = await saveImage(req.file, "product-images");
+  }
+
+  const { rows } = await getPool().query(
+    "INSERT INTO products(name,description,price,category,image_url) VALUES($1,$2,$3,$4,$5) RETURNING *",
+    [
+      productName.slice(0, 160),
+      String(description).slice(0, 2000),
+      amount,
+      String(category).slice(0, 100),
+      imageUrl.slice(0, 2000)
+    ]
+  );
+
+  res.status(201).json(rows[0]);
+}));
   await ensureDb();
   const { name, description = "", price, category = "Stationery", image_url = "" } = req.body || {};
   const productName = String(name || "").trim();
