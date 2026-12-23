@@ -219,7 +219,6 @@ async function saveImage(file, folder) {
 
   const result = await put(filename, file.buffer, {
     access: "public",
-    token: process.env.BLOB_READ_WRITE_TOKEN,
     contentType: file.mimetype,
     addRandomSuffix: false
   });
