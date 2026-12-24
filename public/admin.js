@@ -34,6 +34,7 @@ async function showDashboard() {
   $("loginPanel").hidden = true;
   $("dashboard").hidden = false;
   await loadOrders();
+  await loadProducts();
 }
 
 // SESSION CHECK
