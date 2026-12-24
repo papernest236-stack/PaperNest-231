@@ -316,3 +316,18 @@ $("productForm").onsubmit = async event => {
     button.disabled = false;
   }
 };
+
+// CANCEL PRODUCT EDIT
+$("cancelEdit").onclick = () => {
+  const form = $("productForm");
+
+  delete form.dataset.editId;
+  form.reset();
+
+  form.querySelector("button[type='submit']").textContent = "Add product";
+
+  $("cancelEdit").hidden = true;
+  $("cancelEdit").hidden = false;
+  $("productMessage").textContent = "";
+};
+
