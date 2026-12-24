@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product | PaperNest</title>
+  <link rel="stylesheet" href="/styles.css">
+
+  <style>
+    .product-detail {
+      max-width: 1100px;
+      margin: 70px auto;
+      padding: 0 30px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 35px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .detail-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .detail-image {
+      background: #eee9dc;
+      min-height: 450px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .detail-image img {
+      width: 100%;
+      height: 450px;
+      object-fit: contain;
+    }
+
+    .detail-placeholder {
+      font: italic 35px 'Playfair Display',serif;
+      color: #89876d;
+    }
+
+    .detail-info .eyebrow {
+      text-transform: uppercase;
+    }
+
+    .detail-info h1 {
+      font: 500 48px/1.15 'Playfair Display',serif;
+      margin: 18px 0;
+    }
+
+    .detail-price {
+      font-size: 22px;
+      font-weight: 600;
+      margin: 25px 0;
+    }
+
+    .detail-description {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .detail-info .primary-button {
+      margin-top: 25px;
+      padding: 15px 28px;
+    }
+
+    .detail-message {
+      font-size: 12px;
+      color: var(--accent);
+      margin-top: 15px;
+    }
+
+    @media(max-width:700px) {
+      .product-detail {
+        margin: 35px auto;
+        padding: 0 20px;
+      }
+
+      .detail-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .detail-image,
+      .detail-image img {
+        min-height: 300px;
+        height: 300px;
+      }
+
+      .detail-info h1 {
+        font-size: 38px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <a class="brand" href="/">
+    Paper<span>Nest</span>
+    <small>STATIONERY, THOUGHTFULLY CURATED</small>
+  </a>
+
+  <nav>
+    <a href="/#collection">Shop</a>
+    <a href="/#about">Our story</a>
+    <a href="/admin.html">Admin</a>
+  </nav>
+
+  <a class="cart-button" href="/#collection">Shop <span>↗</span></a>
+</header>
+
+<main class="product-detail">
+
+  <a class="back-link" href="/#collection">← Back to collection</a>
+
+  <section class="detail-layout" id="productDetails">
+    <p>Loading product...</p>
+  </section>
+
+</main>
+
+<footer>
+  <a class="brand" href="/">
+    Paper<span>Nest</span>
+    <small>MADE FOR YOUR NEXT IDEA</small>
+  </a>
+
+  <p>Thoughtful stationery. Everyday inspiration.</p>
+
+  <a href="/admin.html">Admin login</a>
+</footer>
+
+<script src="/product.js"></script>
+
+</body>
+</html>
