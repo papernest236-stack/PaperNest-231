@@ -280,6 +280,38 @@ $("productList").addEventListener("click", event => {
   form.scrollIntoView({ behavior: "smooth" });
 });
 
+// DELETE PRODUCT
+$("productList").addEventListener("click", async event => {
+  const button = event.target.closest("[data-delete-product]");
+
+  if (!button) return;
+
+  const productId = button.dataset.deleteProduct;
+
+  const confirmed = confirm(
+    "Are you sure you want to remove this product from the store?"
+  );
+
+  if (!confirmed) return;
+
+  try {
+    button.disabled = true;
+
+    await api(
+      `/api/admin/products/${encodeURIComponent(productId)}`,
+      { method: "DELETE" }
+    );
+
+    alert("Product removed successfully!");
+
+    await loadProducts();
+
+  } catch (error) {
+    alert("Delete failed: " + error.message);
+    button.disabled = false;
+  }
+});
+
 // ADD / UPDATE PRODUCT
 $("productForm").onsubmit = async event => {
   event.preventDefault();
