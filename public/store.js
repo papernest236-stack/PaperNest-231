@@ -6,7 +6,37 @@ async function loadStore(){
   try{
     const [p,s]=await Promise.all([fetch("/api/products"),fetch("/api/store-settings")]);
     products=await p.json(); const settings=await s.json();
-    $("products").innerHTML=products.map(x=>`<article class="product-card"><div class="product-art">${x.image_url?`<img src="${esc(x.image_url)}" alt="">`:`<span class="product-placeholder">${esc(x.category||"Paper goods")}</span>`}</div><div class="product-info"><small>${esc(x.category)}</small><h3>${esc(x.name)}</h3><p>${esc(x.description||"Thoughtful stationery for everyday use.")}</p><div class="product-bottom"><strong>${money(x.price)}</strong><button class="add-button" data-add="${x.id}">Add to bag +</button></div></div></article>`).join("") || "<p>Our collection is being refreshed. Please visit again soon.</p>";
+    $("products").innerHTML=products.map(x => `
+  <article class="product-card">
+
+    <a href="/product.html?id=${encodeURIComponent(x.id)}"
+       class="product-detail-link">
+
+      <div class="product-art">
+        ${
+          x.image_url
+            ? `<img src="${esc(x.image_url)}" alt="${esc(x.name)}">`
+            : `<span class="product-placeholder">${esc(x.category || "Paper goods")}</span>`
+        }
+      </div>
+
+      <div class="product-info">
+        <small>${esc(x.category)}</small>
+        <h3>${esc(x.name)}</h3>
+        <p>${esc(x.description || "Thoughtful stationery for everyday use.")}</p>
+      </div>
+
+    </a>
+
+    <div class="product-bottom">
+      <strong>${money(x.price)}</strong>
+      <button class="add-button" data-add="${x.id}">
+        Add to bag +
+      </button>
+    </div>
+
+  </article>
+`).join("") || "<p>Our collection is being refreshed. Please visit again soon.</p>";
     $("paymentInfo").innerHTML=(settings.qr_image?`<img src="${esc(settings.qr_image)}" alt="UPI payment QR">`:"<p>Payment QR will be added by the store administrator.</p>")+(settings.upi_id?`<strong>UPI ID: ${esc(settings.upi_id)}</strong>`:"");
   }catch(e){$("products").textContent="Unable to load products right now. Please refresh the page.";}
 }
