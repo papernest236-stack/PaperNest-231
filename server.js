@@ -496,6 +496,69 @@ app.post("/api/admin/products", adminOnly, upload.single("productImage"), asyncR
   res.status(201).json(rows[0]);
 }));
 
+// Update existing product with optional image upload
+app.patch("/api/admin/products/:id", adminOnly, upload.single("productImage"), asyncRoute(async (req, res) => {
+  await ensureDb();
+
+  const productId = Number(req.params.id);
+
+  if (!Number.isSafeInteger(productId) || productId <= 0) {
+    return res.status(400).json({ error: "Invalid product ID." });
+  }
+
+  const {
+    name,
+    description = "",
+    price,
+    category = "Stationery",
+    image_url
+  } = req.body || {};
+
+  const productName = String(name || "").trim();
+  const amount = Number(price);
+
+  if (!productName || !Number.isSafeInteger(amount) || amount < 0) {
+    return res.status(400).json({
+      error: "Enter a product name and valid whole-number price."
+    });
+  }
+
+  const existing = await getPool().query(
+    "SELECT image_url FROM products WHERE id=$1",
+    [productId]
+  );
+
+  if (!existing.rows.length) {
+    return res.status(404).json({ error: "Product not found." });
+  }
+
+  let imageUrl = existing.rows[0].image_url || "";
+
+  if (req.file) {
+    imageUrl = await saveImage(req.file, "product-images");
+  } else if (image_url !== undefined) {
+    imageUrl = String(image_url).trim();
+  }
+
+  const { rows } = await getPool().query(
+    `UPDATE products
+     SET name=$1, description=$2, price=$3,
+         category=$4, image_url=$5
+     WHERE id=$6
+     RETURNING *`,
+    [
+      productName.slice(0, 160),
+      String(description).slice(0, 2000),
+      amount,
+      String(category).slice(0, 100),
+      imageUrl.slice(0, 2000),
+      productId
+    ]
+  );
+
+  res.json(rows[0]);
+}));
+
 // Activate or deactivate product
 app.patch("/api/admin/products/:id/toggle", adminOnly, asyncRoute(async (req, res) => {
   await ensureDb();
