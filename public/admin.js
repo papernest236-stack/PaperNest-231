@@ -223,6 +223,54 @@ $("settingsForm").onsubmit = async event => {
   }
 };
 
+let adminProducts = [];
+
+async function loadProducts() {
+  try {
+    adminProducts = await api("/api/products");
+
+    $("productList").innerHTML = adminProducts.length
+      ? adminProducts.map(product => `
+        <article class="order">
+          <h3>${esc(product.name)}</h3>
+          <p>${money(product.price)} · ${esc(product.category)}</p>
+          <button type="button" data-edit-product="${esc(product.id)}">
+            Edit product
+          </button>
+        </article>
+      `).join("")
+      : "<p>No products added yet.</p>";
+
+  } catch (error) {
+    $("productList").textContent = error.message;
+  }
+}
+
+$("productList").addEventListener("click", event => {
+  const button = event.target.closest("[data-edit-product]");
+  if (!button) return;
+
+  const product = adminProducts.find(
+    item => String(item.id) === button.dataset.editProduct
+  );
+
+  if (!product) return;
+
+  const form = $("productForm");
+
+  form.elements.name.value = product.name || "";
+  form.elements.category.value = product.category || "Stationery";
+  form.elements.price.value = product.price ?? "";
+  form.elements.description.value = product.description || "";
+
+  $("productMessage").textContent =
+    "Editing: " + product.name + ". Update details and save.";
+
+  form.dataset.editId = product.id;
+
+  form.scrollIntoView({ behavior: "smooth" });
+});
+
 // ADD PRODUCT + PRODUCT IMAGE
 $("productForm").onsubmit = async event => {
   event.preventDefault();
