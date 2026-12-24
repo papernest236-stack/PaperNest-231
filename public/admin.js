@@ -238,6 +238,12 @@ async function loadProducts() {
           <button type="button" data-edit-product="${esc(product.id)}">
             Edit product
           </button>
+<button
+  type="button"
+  data-delete-product="${esc(product.id)}">
+  Delete product
+</button>
+          
         </article>
       `).join("")
       : "<p>No products added yet.</p>";
