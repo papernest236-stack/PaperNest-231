@@ -559,6 +559,31 @@ app.patch("/api/admin/products/:id", adminOnly, upload.single("productImage"), a
   res.json(rows[0]);
 }));
 
+// Delete product (soft delete)
+app.delete("/api/admin/products/:id", adminOnly, asyncRoute(async (req, res) => {
+  await ensureDb();
+
+  const productId = Number(req.params.id);
+
+  if (!Number.isSafeInteger(productId) || productId <= 0) {
+    return res.status(400).json({ error: "Invalid product ID." });
+  }
+
+  const { rows } = await getPool().query(
+    "UPDATE products SET active=false WHERE id=$1 RETURNING id",
+    [productId]
+  );
+
+  if (!rows.length) {
+    return res.status(404).json({ error: "Product not found." });
+  }
+
+  res.json({
+    success: true,
+    message: "Product removed successfully."
+  });
+}));
+
 // Activate or deactivate product
 app.patch("/api/admin/products/:id/toggle", adminOnly, asyncRoute(async (req, res) => {
   await ensureDb();
