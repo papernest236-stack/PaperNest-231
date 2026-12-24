@@ -5,7 +5,11 @@
 <div id="dashboard" hidden>
 <div class="topline"><h2>Orders & payments</h2><button id="logout">Log out</button></div><section id="orders" class="panel">Loading orders…</section>
 <section class="panel"><h2>UPI payment settings</h2><form id="settingsForm"><label>UPI ID<input name="upiId" placeholder="yourname@upi"></label><label>QR image (JPG, PNG or WEBP)<input type="file" name="qrImage" accept="image/png,image/jpeg,image/webp"></label><button>Save payment settings</button><p id="settingsMessage"></p></form></section>
-<section class="panel"><h2>Add a product</h2><form id="productForm"><input name="name" placeholder="Product name" required><input name="category" placeholder="Category" value="Stationery"><input name="price" type="number" min="0" placeholder="Price in rupees" required><label>Product Image (JPG, PNG, WEBP)
+<section class="panel">
+  <h2>Manage Products</h2>
+  <div id="productList">Loading products...</div>
+</section>
+  <section class="panel"><h2>Add a product</h2><form id="productForm"><input name="name" placeholder="Product name" required><input name="category" placeholder="Category" value="Stationery"><input name="price" type="number" min="0" placeholder="Price in rupees" required><label>Product Image (JPG, PNG, WEBP)
 <input type="file" name="productImage" accept="image/png,image/jpeg,image/webp">
 </label><textarea name="description" placeholder="Short description"></textarea><button>Add product</button><p id="productMessage"></p></form></section>
 </div></main><script src="/admin.js"></script></body></html>
