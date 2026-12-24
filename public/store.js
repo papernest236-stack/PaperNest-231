@@ -2,41 +2,57 @@ const money = n => new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR
 let products = [];
 let cart = JSON.parse(localStorage.getItem("papernest_cart") || "[]");
 const $ = id => document.getElementById(id);
+
+function renderProducts(list){
+  $("products").innerHTML = list.map(x => `
+    <article class="product-card">
+
+      <a href="/product.html?id=${encodeURIComponent(x.id)}"
+         class="product-detail-link">
+
+        <div class="product-art">
+          ${
+            x.image_url
+              ? `<img src="${esc(x.image_url)}" alt="${esc(x.name)}">`
+              : `<span class="product-placeholder">${esc(x.category || "Paper goods")}</span>`
+          }
+        </div>
+
+        <div class="product-info">
+          <small>${esc(x.category)}</small>
+          <h3>${esc(x.name)}</h3>
+          <p>${esc(x.description || "Thoughtful stationery for everyday use.")}</p>
+        </div>
+
+      </a>
+
+      <div class="product-bottom">
+        <strong>${money(x.price)}</strong>
+        <button class="add-button" data-add="${x.id}">
+          Add to bag +
+        </button>
+      </div>
+
+    </article>
+  `).join("") || "<p class='muted'>No products found. Try another search.</p>";
+}
+
+$("productSearch").addEventListener("input", function(e) {
+  const query = e.target.value.trim().toLowerCase();
+
+  const filtered = products.filter(product =>
+    [product.name, product.category, product.description]
+      .some(value => String(value || "").toLowerCase().includes(query))
+  );
+
+  renderProducts(filtered);
+});
+
 async function loadStore(){
   try{
     const [p,s]=await Promise.all([fetch("/api/products"),fetch("/api/store-settings")]);
     products=await p.json(); const settings=await s.json();
-    $("products").innerHTML=products.map(x => `
-  <article class="product-card">
-
-    <a href="/product.html?id=${encodeURIComponent(x.id)}"
-       class="product-detail-link">
-
-      <div class="product-art">
-        ${
-          x.image_url
-            ? `<img src="${esc(x.image_url)}" alt="${esc(x.name)}">`
-            : `<span class="product-placeholder">${esc(x.category || "Paper goods")}</span>`
-        }
-      </div>
-
-      <div class="product-info">
-        <small>${esc(x.category)}</small>
-        <h3>${esc(x.name)}</h3>
-        <p>${esc(x.description || "Thoughtful stationery for everyday use.")}</p>
-      </div>
-
-    </a>
-
-    <div class="product-bottom">
-      <strong>${money(x.price)}</strong>
-      <button class="add-button" data-add="${x.id}">
-        Add to bag +
-      </button>
-    </div>
-
-  </article>
-`).join("") || "<p>Our collection is being refreshed. Please visit again soon.</p>";
+renderProducts(products);
     $("paymentInfo").innerHTML=(settings.qr_image?`<img src="${esc(settings.qr_image)}" alt="UPI payment QR">`:"<p>Payment QR will be added by the store administrator.</p>")+(settings.upi_id?`<strong>UPI ID: ${esc(settings.upi_id)}</strong>`:"");
   }catch(e){$("products").textContent="Unable to load products right now. Please refresh the page.";}
 }
