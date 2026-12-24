@@ -163,28 +163,38 @@ $("orders").addEventListener("click", async event => {
 
   if (!button) return;
 
-  if (!confirm(
-    "Have you confirmed the payment in your actual bank/UPI account?"
-  )) return;
+  const status = button.dataset.status;
+  const orderId = button.dataset.id;
+
+  const message = status === "verified"
+    ? "Kya tumne actual bank/UPI account mein payment confirm kar li hai?"
+    : "Kya tum is order ko reject karna chahti ho?";
+
+  if (!confirm(message)) return;
 
   try {
-    await api(
-      `/api/admin/orders/${encodeURIComponent(button.dataset.id)}`,
+    button.disabled = true;
+
+    const result = await api(
+      `/api/admin/orders/${encodeURIComponent(orderId)}`,
       {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({
-          status: button.dataset.status
-        })
+        body: JSON.stringify({ status })
       }
     );
+
+    alert(`Order #${result.id} status updated: ${result.status}`);
 
     await loadOrders();
 
   } catch (error) {
-    alert(error.message);
+    alert("Status update failed: " + error.message);
+
+  } finally {
+    button.disabled = false;
   }
 });
 
