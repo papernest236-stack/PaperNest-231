@@ -272,27 +272,40 @@ $("productList").addEventListener("click", event => {
   form.scrollIntoView({ behavior: "smooth" });
 });
 
-// ADD PRODUCT + PRODUCT IMAGE
+// ADD / UPDATE PRODUCT
 $("productForm").onsubmit = async event => {
   event.preventDefault();
 
   const form = event.currentTarget;
   const button = form.querySelector("button");
+  const editId = form.dataset.editId;
 
   try {
     button.disabled = true;
 
-    $("productMessage").textContent = "Uploading product...";
-
-    await api("/api/admin/products", {
-      method: "POST",
-      body: new FormData(form)
-    });
-
     $("productMessage").textContent =
-      "Product added successfully!";
+      editId ? "Updating product..." : "Uploading product...";
 
+    await api(
+      editId
+        ? `/api/admin/products/${encodeURIComponent(editId)}`
+        : "/api/admin/products",
+      {
+        method: editId ? "PATCH" : "POST",
+        body: new FormData(form)
+      }
+    );
+
+    $("productMessage").textContent = editId
+      ? "Product updated successfully!"
+      : "Product added successfully!";
+
+    delete form.dataset.editId;
     form.reset();
+
+    button.textContent = "Add product";
+
+    await loadProducts();
 
   } catch (error) {
     $("productMessage").textContent = error.message;
@@ -301,6 +314,3 @@ $("productForm").onsubmit = async event => {
     button.disabled = false;
   }
 };
-
-// START
-check();
