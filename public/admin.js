@@ -269,6 +269,8 @@ $("productList").addEventListener("click", event => {
 
   form.dataset.editId = product.id;
 
+  form.querySelector("button").textContent = "Update product";
+
   form.scrollIntoView({ behavior: "smooth" });
 });
 
