@@ -1,5 +1,6 @@
 const money = n => new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(n);
-let products=[], cart=[];
+let products = [];
+let cart = JSON.parse(localStorage.getItem("papernest_cart") || "[]");
 const $ = id => document.getElementById(id);
 async function loadStore(){
   try{
@@ -11,6 +12,7 @@ async function loadStore(){
 }
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function renderCart(){
+  localStorage.setItem("papernest_cart", JSON.stringify(cart));
   $("cartCount").textContent=cart.reduce((n,x)=>n+x.quantity,0);
   $("cartLines").innerHTML=cart.map(x=>`<div class="cart-line"><span>${esc(x.name)} × ${x.quantity}</span><strong>${money(x.price*x.quantity)}</strong><button data-remove="${x.id}">Remove</button></div>`).join("")||'<p class="muted">Your bag is waiting for something lovely.</p>';
   $("cartTotal").textContent=money(cart.reduce((n,x)=>n+x.price*x.quantity,0));
